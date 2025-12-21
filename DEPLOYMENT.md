@@ -1,279 +1,466 @@
-# Deployment Guide 🚀
+# 🚀 Deployment Guide - Food Maker
 
-This guide covers different deployment options for the Food Maker website.
+> **Maintained by**: [Mallele Kranthi Kiran](https://github.com/mallele-kranthi-kiran)
+
+This guide provides comprehensive instructions for deploying the Food Maker application to various hosting platforms.
 
 ## 📋 Table of Contents
 
+- [Prerequisites](#prerequisites)
 - [GitHub Pages Deployment](#github-pages-deployment)
 - [Netlify Deployment](#netlify-deployment)
-- [Local Development](#local-development)
-- [Custom Domain Setup](#custom-domain-setup)
+- [Vercel Deployment](#vercel-deployment)
+- [Custom Server Deployment](#custom-server-deployment)
+- [CI/CD Pipeline](#cicd-pipeline)
 - [Environment Configuration](#environment-configuration)
 - [Troubleshooting](#troubleshooting)
+
+## ✅ Prerequisites
+
+- Git repository with your Food Maker code
+- GitHub account (for GitHub Pages)
+- Node.js (optional, for build tools)
+- Basic understanding of web hosting
 
 ## 🐙 GitHub Pages Deployment
 
 ### Automatic Deployment (Recommended)
 
-The project includes a GitHub Actions workflow that automatically deploys to GitHub Pages.
+1. **Enable GitHub Pages**
+   ```bash
+   # Navigate to your repository on GitHub
+   # Go to Settings > Pages
+   # Select "GitHub Actions" as source
+   ```
 
-1. **Enable GitHub Pages**:
-   - Go to repository Settings → Pages
-   - Source: "Deploy from a branch"
-   - Branch: `gh-pages`
-   - Folder: `/ (root)`
+2. **GitHub Actions Workflow**
+   The project includes `.github/workflows/deploy.yml`:
+   ```yaml
+   name: Deploy to GitHub Pages
+   
+   on:
+     push:
+       branches: [ main ]
+     pull_request:
+       branches: [ main ]
+   
+   jobs:
+     deploy:
+       runs-on: ubuntu-latest
+       steps:
+         - uses: actions/checkout@v3
+         - name: Deploy to GitHub Pages
+           uses: peaceiris/actions-gh-pages@v3
+           with:
+             github_token: ${{ secrets.GITHUB_TOKEN }}
+             publish_dir: ./
+   ```
 
-2. **Automatic Deployment**:
-   - Push changes to `main` branch
-   - GitHub Actions will automatically build and deploy
-   - Site will be available at: `https://username.github.io/food-maker`
+3. **Custom Domain (Optional)**
+   ```bash
+   # Add CNAME file to root directory
+   echo "your-domain.com" > CNAME
+   ```
 
 ### Manual Deployment
 
-If you prefer manual deployment:
+1. **Create gh-pages branch**
+   ```bash
+   git checkout --orphan gh-pages
+   git rm -rf .
+   git add .
+   git commit -m "Initial GitHub Pages commit"
+   git push origin gh-pages
+   ```
 
-```bash
-# Clone the repository
-git clone https://github.com/username/food-maker.git
-cd food-maker
-
-# Create gh-pages branch
-git checkout --orphan gh-pages
-git add .
-git commit -m "Deploy to GitHub Pages"
-git push origin gh-pages
-```
+2. **Configure repository settings**
+   - Go to Settings > Pages
+   - Select `gh-pages` branch as source
+   - Save configuration
 
 ## 🌐 Netlify Deployment
 
 ### Method 1: Git Integration (Recommended)
 
-1. **Connect Repository**:
+1. **Connect Repository**
    - Login to [Netlify](https://netlify.com)
    - Click "New site from Git"
-   - Choose GitHub and select your repository
+   - Connect your GitHub repository
 
-2. **Build Settings**:
-   - Build command: (leave empty)
-   - Publish directory: `.` (root)
+2. **Build Settings**
+   ```yaml
+   # netlify.toml (already included)
+   [build]
+     publish = "."
+     command = "echo 'No build required for static site'"
+   
+   [[headers]]
+     for = "/*"
+     [headers.values]
+       X-Frame-Options = "DENY"
+       X-XSS-Protection = "1; mode=block"
+       X-Content-Type-Options = "nosniff"
+   
+   [[redirects]]
+     from = "/api/*"
+     to = "/.netlify/functions/:splat"
+     status = 200
+   ```
+
+3. **Deploy**
    - Click "Deploy site"
-
-3. **Custom Domain** (Optional):
-   - Go to Site settings → Domain management
-   - Add custom domain
-   - Configure DNS records
+   - Netlify will automatically deploy on every push
 
 ### Method 2: Manual Upload
 
-1. **Prepare Files**:
+1. **Prepare files**
    ```bash
-   # Create a zip file of your project
-   zip -r food-maker.zip . -x "*.git*" "node_modules/*"
+   # Create deployment package
+   zip -r food-maker-deploy.zip . -x "*.git*" "node_modules/*"
    ```
 
-2. **Upload to Netlify**:
-   - Go to [Netlify](https://netlify.com)
+2. **Upload to Netlify**
+   - Go to Netlify dashboard
    - Drag and drop the zip file
-   - Site will be deployed automatically
 
-### Netlify Configuration
+## ⚡ Vercel Deployment
 
-The project includes `netlify.toml` with optimal settings:
+### CLI Deployment
 
-```toml
-[build]
-  publish = "."
-  command = ""
-
-[dev]
-  command = ""
-  port = 8888
-
-[[headers]]
-  for = "/*"
-  [headers.values]
-    X-Frame-Options = "DENY"
-    X-XSS-Protection = "1; mode=block"
-    X-Content-Type-Options = "nosniff"
-```
-
-## 💻 Local Development
-
-### Simple HTTP Server
-
-```bash
-# Python 3
-python -m http.server 8000
-
-# Python 2
-python -m SimpleHTTPServer 8000
-
-# Node.js (if you have it installed)
-npx http-server
-
-# PHP
-php -S localhost:8000
-```
-
-### Live Server (VS Code Extension)
-
-1. Install "Live Server" extension
-2. Right-click on `index.html`
-3. Select "Open with Live Server"
-
-## 🌍 Custom Domain Setup
-
-### GitHub Pages with Custom Domain
-
-1. **Add CNAME file**:
+1. **Install Vercel CLI**
    ```bash
-   echo "yourdomain.com" > CNAME
-   git add CNAME
-   git commit -m "Add custom domain"
-   git push
+   npm i -g vercel
    ```
 
-2. **Configure DNS**:
-   - Add CNAME record: `www` → `username.github.io`
-   - Add A records for apex domain:
-     ```
-     185.199.108.153
-     185.199.109.153
-     185.199.110.153
-     185.199.111.153
-     ```
+2. **Deploy**
+   ```bash
+   cd food-maker
+   vercel --prod
+   ```
 
-### Netlify with Custom Domain
+### Git Integration
 
-1. **Add Domain in Netlify**:
-   - Site settings → Domain management
-   - Add custom domain
+1. **Connect Repository**
+   - Login to [Vercel](https://vercel.com)
+   - Import your GitHub repository
 
-2. **Configure DNS**:
-   - Add CNAME record: `www` → `your-site.netlify.app`
-   - Add A record for apex domain → Netlify's IP
+2. **Configuration**
+   ```json
+   {
+     "version": 2,
+     "builds": [
+       {
+         "src": "**/*",
+         "use": "@vercel/static"
+       }
+     ],
+     "routes": [
+       {
+         "src": "/(.*)",
+         "dest": "/$1"
+       }
+     ]
+   }
+   ```
+
+## 🖥️ Custom Server Deployment
+
+### Apache Configuration
+
+1. **Upload files**
+   ```bash
+   # Upload via FTP/SFTP to web root
+   scp -r . user@server:/var/www/html/food-maker/
+   ```
+
+2. **Configure .htaccess**
+   ```apache
+   # .htaccess
+   RewriteEngine On
+   
+   # Force HTTPS
+   RewriteCond %{HTTPS} off
+   RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+   
+   # Cache static assets
+   <IfModule mod_expires.c>
+     ExpiresActive On
+     ExpiresByType image/jpg "access plus 1 month"
+     ExpiresByType image/jpeg "access plus 1 month"
+     ExpiresByType image/gif "access plus 1 month"
+     ExpiresByType image/png "access plus 1 month"
+     ExpiresByType text/css "access plus 1 month"
+     ExpiresByType application/pdf "access plus 1 month"
+     ExpiresByType text/javascript "access plus 1 month"
+     ExpiresByType application/javascript "access plus 1 month"
+   </IfModule>
+   ```
+
+### Nginx Configuration
+
+```nginx
+server {
+    listen 80;
+    server_name your-domain.com;
+    root /var/www/food-maker;
+    index index.html;
+
+    # Gzip compression
+    gzip on;
+    gzip_types text/css application/javascript image/svg+xml;
+
+    # Cache static assets
+    location ~* \.(jpg|jpeg|png|gif|ico|css|js)$ {
+        expires 1M;
+        add_header Cache-Control "public, immutable";
+    }
+
+    # Handle SPA routing
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}
+```
+
+## 🔄 CI/CD Pipeline
+
+### GitHub Actions Workflow
+
+```yaml
+name: Deploy Food Maker
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Validate HTML
+        run: |
+          sudo apt-get install -y tidy
+          find . -name "*.html" -exec tidy -q -e {} \;
+      
+      - name: Validate CSS
+        run: |
+          npm install -g css-validator
+          find . -name "*.css" -exec css-validator {} \;
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./
+          
+      - name: Deploy to Netlify
+        uses: nwtgck/actions-netlify@v1.2
+        with:
+          publish-dir: './.'
+          production-branch: main
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          deploy-message: "Deploy from GitHub Actions"
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+```
 
 ## ⚙️ Environment Configuration
 
-### GitHub Actions Secrets
+### Development Environment
 
-For advanced deployments, you might need:
+```javascript
+// config/development.js
+const config = {
+  environment: 'development',
+  debug: true,
+  apiUrl: 'http://localhost:3000',
+  enableMockData: true,
+  analytics: {
+    enabled: false
+  }
+};
+```
 
-```yaml
-# .github/workflows/deploy.yml
-env:
-  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-  # Add other secrets as needed
+### Production Environment
+
+```javascript
+// config/production.js
+const config = {
+  environment: 'production',
+  debug: false,
+  apiUrl: 'https://api.foodmaker.com',
+  enableMockData: false,
+  analytics: {
+    enabled: true,
+    googleAnalyticsId: 'GA_MEASUREMENT_ID'
+  }
+};
 ```
 
 ### Environment Variables
 
-For dynamic content (future enhancements):
-
-```javascript
-// config.js
-const config = {
-  apiUrl: process.env.API_URL || 'https://api.example.com',
-  environment: process.env.NODE_ENV || 'production'
-};
+```bash
+# .env (for build tools)
+NODE_ENV=production
+SITE_URL=https://your-domain.com
+GOOGLE_ANALYTICS_ID=GA_MEASUREMENT_ID
+CONTACT_EMAIL=contact@foodmaker.com
 ```
 
-## 🔧 Performance Optimization
+## 🔧 Build Optimization
 
 ### Image Optimization
 
 ```bash
-# Optimize images before deployment
-# Using imagemin (if you have Node.js)
-npx imagemin images/*.jpg --out-dir=images/optimized
+# Install imagemin for optimization
+npm install -g imagemin-cli imagemin-webp imagemin-mozjpeg
+
+# Optimize images
+imagemin images/*.jpg --out-dir=images/optimized --plugin=mozjpeg
+imagemin images/*.png --out-dir=images/optimized --plugin=pngquant
 ```
 
-### Minification
-
-For production deployment:
+### CSS/JS Minification
 
 ```bash
+# Install minification tools
+npm install -g clean-css-cli uglify-js
+
 # Minify CSS
-npx clean-css-cli styles.css -o styles.min.css
+cleancss -o styles.min.css styles.css
 
 # Minify JavaScript
-npx terser script.js -o script.min.js
+uglifyjs script.js -o script.min.js -c -m
+```
+
+## 📊 Performance Monitoring
+
+### Lighthouse CI
+
+```yaml
+# .github/workflows/lighthouse.yml
+name: Lighthouse CI
+on: [push]
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Run Lighthouse CI
+        run: |
+          npm install -g @lhci/cli@0.8.x
+          lhci autorun
+        env:
+          LHCI_GITHUB_APP_TOKEN: ${{ secrets.LHCI_GITHUB_APP_TOKEN }}
+```
+
+### Web Vitals Monitoring
+
+```javascript
+// Add to script.js
+import {getCLS, getFID, getFCP, getLCP, getTTFB} from 'web-vitals';
+
+function sendToAnalytics(metric) {
+  gtag('event', metric.name, {
+    event_category: 'Web Vitals',
+    value: Math.round(metric.value),
+    event_label: metric.id,
+  });
+}
+
+getCLS(sendToAnalytics);
+getFID(sendToAnalytics);
+getFCP(sendToAnalytics);
+getLCP(sendToAnalytics);
+getTTFB(sendToAnalytics);
 ```
 
 ## 🐛 Troubleshooting
 
 ### Common Issues
 
-1. **404 Error on GitHub Pages**:
-   - Check if `index.html` is in the root directory
-   - Verify branch settings in repository settings
+#### 1. GitHub Pages 404 Error
+```bash
+# Ensure .nojekyll file exists
+touch .nojekyll
+git add .nojekyll
+git commit -m "Add .nojekyll for GitHub Pages"
+```
 
-2. **CSS/JS Not Loading**:
-   - Check file paths (use relative paths)
-   - Ensure files are committed to the repository
+#### 2. Netlify Build Failures
+```bash
+# Check netlify.toml configuration
+# Ensure all file paths are correct
+# Verify no build command conflicts
+```
 
-3. **Images Not Displaying**:
-   - Verify image file names and extensions
-   - Check case sensitivity (important on Linux servers)
+#### 3. HTTPS Certificate Issues
+```bash
+# For custom domains, ensure DNS is properly configured
+# Check CNAME/A records point to hosting provider
+```
 
-4. **Netlify Build Fails**:
-   - Check `netlify.toml` configuration
-   - Verify all files are included in the repository
+#### 4. Asset Loading Issues
+```javascript
+// Use relative paths for assets
+// Avoid hardcoded domain names
+const imagePath = './images/logo.jpg'; // ✅ Good
+const imagePath = 'https://mydomain.com/images/logo.jpg'; // ❌ Avoid
+```
 
 ### Debug Commands
 
 ```bash
-# Check file structure
-ls -la
-
-# Verify git status
-git status
-
-# Check remote URLs
-git remote -v
-
 # Test local server
-curl http://localhost:8000
+python -m http.server 8000
+# or
+npx serve .
+
+# Check HTML validation
+tidy -q -e *.html
+
+# Check broken links
+npm install -g broken-link-checker
+blc http://localhost:8000 -r
 ```
-
-## 📊 Monitoring and Analytics
-
-### GitHub Pages Analytics
-
-- Use Google Analytics
-- Add tracking code to all HTML files
-- Monitor via Google Analytics dashboard
-
-### Netlify Analytics
-
-- Built-in analytics available
-- Access via Netlify dashboard
-- Real-time visitor tracking
-
-## 🔄 Continuous Deployment
-
-### Workflow Triggers
-
-The GitHub Actions workflow triggers on:
-- Push to `main` branch
-- Pull request merges
-- Manual workflow dispatch
-
-### Deployment Status
-
-Check deployment status:
-- GitHub: Actions tab in repository
-- Netlify: Deploys section in dashboard
 
 ## 📞 Support
 
-If you encounter deployment issues:
+For deployment issues:
 
-1. Check the [troubleshooting section](#troubleshooting)
-2. Review GitHub Actions logs
-3. Check Netlify deploy logs
-4. Create an issue in the repository
+- **GitHub Pages**: [GitHub Pages Documentation](https://docs.github.com/en/pages)
+- **Netlify**: [Netlify Support](https://docs.netlify.com/)
+- **Vercel**: [Vercel Documentation](https://vercel.com/docs)
+- **Project Issues**: [GitHub Issues](https://github.com/mallele-kranthi-kiran/food-maker/issues)
+
+## 📄 Deployment Checklist
+
+- [ ] Code is committed to main branch
+- [ ] All tests pass
+- [ ] Images are optimized
+- [ ] CSS/JS is minified (if applicable)
+- [ ] Environment variables are configured
+- [ ] Custom domain is configured (if applicable)
+- [ ] SSL certificate is active
+- [ ] Analytics tracking is set up
+- [ ] Error monitoring is configured
+- [ ] Performance monitoring is active
 
 ---
 
-Happy deploying! 🎉
+**Deployment Guide maintained by**: [Mallele Kranthi Kiran](https://github.com/mallele-kranthi-kiran)
+
+*Last updated: January 2024*
