@@ -18,6 +18,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [ ] Dark mode theme
 - [ ] Progressive Web App (PWA) features
 
+## [2.2.0] - 2024-01-20
+
+### Added
+- 🔄 Updated repository information to reflect new GitHub URL
+- 📝 Comprehensive documentation updates across all markdown files
+- 🔗 Updated all GitHub links and references
+- 📧 Updated contact information and email addresses
+- 🚀 Enhanced deployment configuration for new repository
+
+### Changed
+- 🔄 Repository URL updated to https://github.com/kranthikiran885366/-food-recipe-website-html-css-js
+- 👤 Developer information updated to reflect current maintainer
+- 📝 All documentation files synchronized with new repository details
+- 🔗 Live demo links updated for GitHub Pages and Netlify
+
+### Fixed
+- 🔗 Fixed broken links in documentation
+- 📧 Corrected email addresses in contact information
+- 🔄 Updated GitHub Actions workflow references
+
 ## [2.1.0] - 2024-01-15
 
 ### Added
