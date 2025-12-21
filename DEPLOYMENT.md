@@ -1,6 +1,6 @@
 # 🚀 Deployment Guide - Food Maker
 
-> **Maintained by**: [Mallele Kranthi Kiran](https://github.com/mallele-kranthi-kiran)
+> **Maintained by**: [Kranthi Kiran](https://github.com/kranthikiran885366)
 
 This guide provides comprehensive instructions for deploying the Food Maker application to various hosting platforms.
 
@@ -444,7 +444,7 @@ For deployment issues:
 - **GitHub Pages**: [GitHub Pages Documentation](https://docs.github.com/en/pages)
 - **Netlify**: [Netlify Support](https://docs.netlify.com/)
 - **Vercel**: [Vercel Documentation](https://vercel.com/docs)
-- **Project Issues**: [GitHub Issues](https://github.com/mallele-kranthi-kiran/food-maker/issues)
+- **Project Issues**: [GitHub Issues](https://github.com/kranthikiran885366/-food-recipe-website-html-css-js/issues)
 
 ## 📄 Deployment Checklist
 
@@ -461,6 +461,6 @@ For deployment issues:
 
 ---
 
-**Deployment Guide maintained by**: [Mallele Kranthi Kiran](https://github.com/mallele-kranthi-kiran)
+**Deployment Guide maintained by**: [Kranthi Kiran](https://github.com/kranthikiran885366)
 
 *Last updated: January 2024*

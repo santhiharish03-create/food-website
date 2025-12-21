@@ -1,6 +1,6 @@
 # 📝 Changelog - Food Maker
 
-> **Maintained by**: [Mallele Kranthi Kiran](https://github.com/mallele-kranthi-kiran)
+> **Maintained by**: [Kranthi Kiran](https://github.com/kranthikiran885366)
 
 All notable changes to the Food Maker project will be documented in this file.
 
@@ -251,13 +251,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## 📞 Support & Feedback
 
-- **Bug Reports**: [GitHub Issues](https://github.com/mallele-kranthi-kiran/food-maker/issues)
-- **Feature Requests**: [GitHub Discussions](https://github.com/mallele-kranthi-kiran/food-maker/discussions)
-- **Email**: kranthi.kiran@example.com
-- **Documentation**: [Project Wiki](https://github.com/mallele-kranthi-kiran/food-maker/wiki)
+- **Bug Reports**: [GitHub Issues](https://github.com/kranthikiran885366/-food-recipe-website-html-css-js/issues)
+- **Feature Requests**: [GitHub Discussions](https://github.com/kranthikiran885366/-food-recipe-website-html-css-js/discussions)
+- **Email**: kranthikiran885366@gmail.com
+- **Documentation**: [Project Wiki](https://github.com/kranthikiran885366/-food-recipe-website-html-css-js/wiki)
 
 ---
 
-**Changelog maintained by**: [Mallele Kranthi Kiran](https://github.com/mallele-kranthi-kiran)
+**Changelog maintained by**: [Kranthi Kiran](https://github.com/kranthikiran885366)
 
 *This changelog follows the [Keep a Changelog](https://keepachangelog.com/) format*

@@ -2,7 +2,7 @@
 
 Thank you for your interest in contributing to Food Maker! This document provides guidelines and instructions for contributing to this project.
 
-**Maintainer**: [Mallele Kranthi Kiran](https://github.com/mallele-kranthi-kiran)
+**Maintainer**: [Kranthi Kiran](https://github.com/kranthikiran885366)
 
 ## 📋 Table of Contents
 
@@ -42,13 +42,13 @@ This project adheres to a code of conduct. By participating, you are expected to
 
 2. **Clone your fork**
    ```bash
-   git clone https://github.com/YOUR_USERNAME/food-maker.git
-   cd food-maker
+   git clone https://github.com/YOUR_USERNAME/-food-recipe-website-html-css-js.git
+   cd -food-recipe-website-html-css-js
    ```
 
 3. **Set up upstream remote**
    ```bash
-   git remote add upstream https://github.com/mallele-kranthi-kiran/food-maker.git
+   git remote add upstream https://github.com/kranthikiran885366/-food-recipe-website-html-css-js.git
    ```
 
 4. **Create a development branch**
@@ -72,8 +72,8 @@ We welcome various types of contributions:
 
 ### Before You Start
 
-1. Check existing [issues](https://github.com/mallele-kranthi-kiran/food-maker/issues)
-2. Look at [pull requests](https://github.com/mallele-kranthi-kiran/food-maker/pulls)
+1. Check existing [issues](https://github.com/kranthikiran885366/-food-recipe-website-html-css-js/issues)
+2. Look at [pull requests](https://github.com/kranthikiran885366/-food-recipe-website-html-css-js/pulls)
 3. Create an issue for major changes
 4. Comment on issues you'd like to work on
 
@@ -263,7 +263,7 @@ Use the feature request template and include:
 
 - **GitHub Issues**: For bugs and feature requests
 - **GitHub Discussions**: For questions and general discussion
-- **Email**: kranthi.kiran@example.com
+- **Email**: kranthikiran885366@gmail.com
 
 ## 🏆 Recognition
 
@@ -281,4 +281,4 @@ By contributing, you agree that your contributions will be licensed under the MI
 
 **Thank you for contributing to Food Maker! 🍽️**
 
-*Maintained with ❤️ by Mallele Kranthi Kiran*
+*Maintained with ❤️ by Kranthi Kiran*

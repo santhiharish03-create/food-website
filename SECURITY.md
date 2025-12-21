@@ -1,6 +1,6 @@
 # 🔒 Security Policy - Food Maker
 
-> **Maintained by**: [Mallele Kranthi Kiran](https://github.com/mallele-kranthi-kiran)
+> **Maintained by**: [Kranthi Kiran](https://github.com/kranthikiran885366)
 
 ## 📋 Table of Contents
 
@@ -30,8 +30,8 @@ We take security seriously. If you discover a security vulnerability, please fol
 ### 2. **Report privately** via one of these methods:
 
 - **Email**: security@foodmaker.com
-- **GitHub Security Advisory**: [Create a private security advisory](https://github.com/mallele-kranthi-kiran/food-maker/security/advisories/new)
-- **Direct Contact**: kranthi.kiran@example.com
+- **GitHub Security Advisory**: [Create a private security advisory](https://github.com/kranthikiran885366/-food-recipe-website-html-css-js/security/advisories/new)
+- **Direct Contact**: kranthikiran885366@gmail.com
 
 ### 3. **Include the following information**:
 
@@ -182,7 +182,7 @@ function sanitizeInput(input) {
 ## 📞 Security Contact
 
 - **Primary Contact**: security@foodmaker.com
-- **Maintainer**: [Mallele Kranthi Kiran](mailto:kranthi.kiran@example.com)
+- **Maintainer**: [Kranthi Kiran](mailto:kranthikiran885366@gmail.com)
 - **Response Time**: 48 hours maximum
 - **Encryption**: PGP key available upon request
 
@@ -214,6 +214,6 @@ We will not pursue legal action against security researchers who:
 
 ---
 
-**Security Policy maintained by**: [Mallele Kranthi Kiran](https://github.com/mallele-kranthi-kiran)
+**Security Policy maintained by**: [Kranthi Kiran](https://github.com/kranthikiran885366)
 
 *Last updated: January 2024*

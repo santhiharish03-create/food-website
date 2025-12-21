@@ -1,6 +1,6 @@
 # 📜 Code of Conduct - Food Maker
 
-> **Maintained by**: [Mallele Kranthi Kiran](https://github.com/mallele-kranthi-kiran)
+> **Maintained by**: [Kranthi Kiran](https://github.com/kranthikiran885366)
 
 ## 🌟 Our Pledge
 
@@ -64,8 +64,8 @@ This Code of Conduct applies within all project spaces, and also applies when an
 Instances of abusive, harassing, or otherwise unacceptable behavior may be reported by contacting the project team at:
 
 - **Primary Contact**: conduct@foodmaker.com
-- **Maintainer**: kranthi.kiran@example.com
-- **Anonymous Reporting**: [GitHub Issues](https://github.com/mallele-kranthi-kiran/food-maker/issues) (mark as confidential)
+- **Maintainer**: kranthikiran885366@gmail.com
+- **Anonymous Reporting**: [GitHub Issues](https://github.com/kranthikiran885366/-food-recipe-website-html-css-js/issues) (mark as confidential)
 
 All complaints will be reviewed and investigated and will result in a response that is deemed necessary and appropriate to the circumstances.
 
@@ -175,7 +175,7 @@ This Code of Conduct may be updated periodically to reflect community needs and 
 
 - **General Questions**: community@foodmaker.com
 - **Code of Conduct Issues**: conduct@foodmaker.com
-- **Project Maintainer**: [Mallele Kranthi Kiran](mailto:kranthi.kiran@example.com)
+- **Project Maintainer**: [Kranthi Kiran](mailto:kranthikiran885366@gmail.com)
 
 ## 🙏 Acknowledgment
 

@@ -1,6 +1,6 @@
 # 📚 Food Maker API Documentation
 
-> **Developer**: [Mallele Kranthi Kiran](https://github.com/mallele-kranthi-kiran)
+> **Developer**: [Kranthi Kiran](https://github.com/kranthikiran885366)
 
 This document provides comprehensive information about the Food Maker application's client-side architecture, JavaScript APIs, and integration points.
 
@@ -554,6 +554,6 @@ async function handleApiError(response) {
 
 ---
 
-**API Documentation maintained by**: [Mallele Kranthi Kiran](https://github.com/mallele-kranthi-kiran)
+**API Documentation maintained by**: [Kranthi Kiran](https://github.com/kranthikiran885366)
 
 *Last updated: January 2024*

@@ -1,14 +1,14 @@
 # 🍽️ Food Maker - Delicious & Freshly Made Food
 
-[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live-brightgreen)](https://your-username.github.io/food-maker)
-[![Netlify Status](https://api.netlify.com/api/v1/badges/your-site-id/deploy-status)](https://app.netlify.com/sites/your-site-name/deploys)
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live-brightgreen)](https://kranthikiran885366.github.io/-food-recipe-website-html-css-js)
+[![Netlify Status](https://img.shields.io/badge/Netlify-Deployed-success)](https://food-recipe-maker.netlify.app)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
 [![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
 [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
 [![Responsive Design](https://img.shields.io/badge/Responsive-Design-blue)](https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout/Responsive_Design)
 
-> **Developed by:** [Mallele Kranthi Kiran](https://github.com/mallele-kranthi-kiran)
+> **Developed by:** [Kranthi Kiran](https://github.com/kranthikiran885366)
 
 A modern, responsive food service website showcasing delicious recipes, menu items, and culinary expertise. Built with vanilla HTML, CSS, and JavaScript for optimal performance and user experience.
 
@@ -25,8 +25,8 @@ A modern, responsive food service website showcasing delicious recipes, menu ite
 
 ## 🚀 Live Demo
 
-- **GitHub Pages**: [View Live Site](https://your-username.github.io/food-maker)
-- **Netlify**: [Alternative Deployment](https://your-site-name.netlify.app)
+- **GitHub Pages**: [View Live Site](https://kranthikiran885366.github.io/-food-recipe-website-html-css-js)
+- **Netlify**: [Alternative Deployment](https://food-recipe-maker.netlify.app)
 
 ## 📋 Table of Contents
 
@@ -43,8 +43,8 @@ A modern, responsive food service website showcasing delicious recipes, menu ite
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/mallele-kranthi-kiran/food-maker.git
-   cd food-maker
+   git clone https://github.com/kranthikiran885366/-food-recipe-website-html-css-js.git
+   cd -food-recipe-website-html-css-js
    ```
 
 2. **Open in browser**
@@ -133,16 +133,16 @@ This project is licensed under the MIT License - see the [LICENSE](./LICENSE) fi
 
 ## 👨‍💻 Developer
 
-**Mallele Kranthi Kiran**
-- GitHub: [@mallele-kranthi-kiran](https://github.com/mallele-kranthi-kiran)
-- Email: kranthi.kiran@example.com
-- LinkedIn: [Mallele Kranthi Kiran](https://linkedin.com/in/mallele-kranthi-kiran)
+**Kranthi Kiran**
+- GitHub: [@kranthikiran885366](https://github.com/kranthikiran885366)
+- Email: kranthikiran885366@gmail.com
+- LinkedIn: [Kranthi Kiran](https://linkedin.com/in/kranthi-kiran)
 
 ## 📞 Contact & Support
 
 - **Email**: support@foodmaker.com
-- **Issues**: [GitHub Issues](https://github.com/mallele-kranthi-kiran/food-maker/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/mallele-kranthi-kiran/food-maker/discussions)
+- **Issues**: [GitHub Issues](https://github.com/kranthikiran885366/-food-recipe-website-html-css-js/issues)
+- **Discussions**: [GitHub Discussions](https://github.com/kranthikiran885366/-food-recipe-website-html-css-js/discussions)
 
 ## 🙏 Acknowledgments
 
@@ -154,4 +154,4 @@ This project is licensed under the MIT License - see the [LICENSE](./LICENSE) fi
 
 ⭐ **Star this repository if you found it helpful!**
 
-*Made with ❤️ by Mallele Kranthi Kiran*
+*Made with ❤️ by Kranthi Kiran*
